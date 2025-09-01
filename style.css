@@ -1,0 +1,99 @@
+/* 전체 페이지에 적용될 기본 스타일 */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f0f2f5; /* 밝은 회색 배경 */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #1a73e8; /* 파란색 계열의 제목 */
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap; /* 화면이 작아지면 아이템이 아래로 내려가도록 설정 */
+    justify-content: center;
+    gap: 20px;
+}
+
+.game-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1; /* 메인 영역을 채우도록 설정 */
+}
+
+/* ★★★ 게임 화면(iframe) 스타일 ★★★ */
+#game-frame {
+    width: 100%;
+    max-width: 800px; /* 게임의 최대 가로 크기 */
+    aspect-ratio: 16 / 9; /* 16:9 비율 유지 (게임 비율에 맞게 4 / 3 등으로 수정 가능) */
+    border: 1px solid #ddd;
+    background-color: #000; /* 로딩 중 배경색 */
+}
+
+.game-description {
+    margin-top: 20px;
+    text-align: left;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 광고 영역을 시각적으로 표시하기 위한 스타일 */
+.ad-placeholder {
+    border: 2px dashed #ccc;
+    background-color: #fafafa;
+    color: #999;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+}
+
+#ad-banner-top {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#ad-banner-side {
+    width: 300px; /* 사이드 광고 크기 */
+}
+
+footer {
+    text-align: center;
+    margin-top: auto; /* 푸터를 항상 페이지 하단에 위치시킴 */
+    padding: 20px;
+    color: #777;
+}
+
+/* 모바일 화면 대응 (반응형 웹) */
+@media (max-width: 1024px) {
+    main {
+        flex-direction: column;
+        align-items: center;
+    }
+    #ad-banner-side {
+        width: 100%;
+        max-width: 728px; /* 태블릿 배너 사이즈 */
+        order: 3; /* 광고를 게임 컨텐츠 아래로 순서 변경 */
+    }
+}
